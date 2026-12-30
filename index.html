@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penguin Paradise 🐧</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #8eeaff,
+        #c5f7ff,
+        #b4f5ce
+    );
+}
+
+.paradise {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #87e8ff 0%,
+        #d7faff 55%,
+        #a4edb2 100%
+    );
+}
+
+/* Sun */
+
+.sun {
+    position: absolute;
+    top: 45px;
+    right: 12%;
+    width: 95px;
+    height: 95px;
+    background: #ffe66d;
+    border-radius: 50%;
+    box-shadow: 0 0 50px #fff5a5;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 25px #ffe66d; }
+    to { box-shadow: 0 0 80px #fff5a5; }
+}
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+    font-size: 65px;
+    animation: moveCloud 18s linear infinite;
+}
+
+.cloud1 {
+    top: 70px;
+    left: -100px;
+}
+
+.cloud2 {
+    top: 160px;
+    left: 60%;
+    animation-delay: -8s;
+}
+
+@keyframes moveCloud {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(120vw); }
+}
+
+/* Garden */
+
+.garden {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35%;
+    background: linear-gradient(#80dc85, #36a96a);
+    border-radius: 50% 50% 0 0;
+}
+
+/* Flowers */
+
+.flowers {
+    position: absolute;
+    bottom: 12%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-size: 35px;
+}
+
+/* Pond */
+
+.pond {
+    position: absolute;
+    width: 75%;
+    height: 43%;
+    bottom: 10%;
+    left: 12.5%;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #55dafa,
+        #258de0,
+        #a0f4f5
+    );
+    border: 10px solid #e0ffca;
+    box-shadow: 0 0 35px #5cfff0;
+    overflow: hidden;
+}
+
+/* Water waves */
+
+.wave {
+    position: absolute;
+    width: 150px;
+    height: 35px;
+    border: 4px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: wave 3s infinite ease-in-out;
+}
+
+.wave1 {
+    top: 25%;
+    left: 10%;
+}
+
+.wave2 {
+    top: 65%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+@keyframes wave {
+    0%, 100% { transform: scaleX(0.7); opacity: 0.4; }
+    50% { transform: scaleX(1.4); opacity: 1; }
+}
+
+/* Penguins */
+
+.penguin {
+    position: absolute;
+    bottom: 30%;
+    font-size: 85px;
+    animation: play 2s infinite ease-in-out;
+    z-index: 5;
+}
+
+.penguin1 {
+    left: 25%;
+}
+
+.penguin2 {
+    right: 25%;
+    animation-delay: 0.5s;
+}
+
+@keyframes play {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(8deg);
+    }
+}
+
+/* Magical mist */
+
+.mist {
+    position: absolute;
+    bottom: 15%;
+    font-size: 40px;
+    opacity: 0.8;
+    animation: floatMist 5s infinite ease-in-out;
+    z-index: 6;
+}
+
+.mist1 {
+    left: 15%;
+}
+
+.mist2 {
+    left: 45%;
+    animation-delay: 1.5s;
+}
+
+.mist3 {
+    right: 15%;
+    animation-delay: 2s;
+}
+
+@keyframes floatMist {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-35px);
+        opacity: 1;
+    }
+}
+
+/* Title */
+
+.heading {
+    position: absolute;
+    top: 25px;
+    width: 100%;
+    text-align: center;
+    color: #087b82;
+    font-size: clamp(25px, 5vw, 45px);
+    text-shadow: 2px 2px white;
+    z-index: 10;
+}
+
+/* Button */
+
+.magic-button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff80ab, #a78bfa);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 5px 15px #5555;
+}
+
+.magic-button:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="paradise">
+
+    <h1 class="heading">🌈 Penguin Paradise 🐧</h1>
+
+    <div class="sun"></div>
+
+    <div class="cloud cloud1">☁️</div>
+    <div class="cloud cloud2">☁️</div>
+
+    <div class="garden"></div>
+
+    <div class="flowers">
+        🌸 🌻 🌷 🌼 🌺 🌻 🌸
+    </div>
+
+    <div class="pond">
+
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+
+        <div class="penguin penguin1">🐧</div>
+        <div class="penguin penguin2">🐧</div>
+
+        <div class="mist mist1">☁️</div>
+        <div class="mist mist2">✨</div>
+        <div class="mist mist3">☁️</div>
+
+    </div>
+
+    <button class="magic-button" onclick="magicEffect()">
+        ✨ Make Magic!
+    </button>
+
+</div>
+
+<script>
+
+// Magical button functionality
+
+function magicEffect() {
+
+    const paradise = document.querySelector(".paradise");
+
+    const colors = [
+        "#ffb6d9",
+        "#a0e7e5",
+        "#cdb4ff",
+        "#fff1a8",
+        "#a8e6cf"
+    ];
+
+    const randomColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    paradise.style.background =
+        `linear-gradient(to bottom, ${randomColor}, #b4f5ce)`;
+
+    // Create magical sparkles
+
+    for (let i = 0; i < 15; i++) {
+
+        const sparkle = document.createElement("div");
+
+        sparkle.innerHTML = "✨";
+
+        sparkle.style.position = "absolute";
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.top = Math.random() * 90 + "%";
+        sparkle.style.fontSize = "25px";
+        sparkle.style.zIndex = "15";
+
+        paradise.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 2000);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
